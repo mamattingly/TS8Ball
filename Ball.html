@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Support Magic 8 Ball</title>
+  <style>
+    body {
+      background: radial-gradient(circle, #1a1a1a, #000);
+      color: #fff;
+      font-family: "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .ball {
+      background: radial-gradient(circle at 30% 30%, #222, #000);
+      border-radius: 50%;
+      width: 250px;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .ball:hover {
+      transform: scale(1.05);
+    }
+
+    .window {
+      background: #222;
+      border-radius: 50%;
+      width: 100px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #00ffff;
+      font-size: 14px;
+      padding: 10px;
+      line-height: 1.2;
+    }
+
+    .message {
+      margin-top: 30px;
+      font-size: 18px;
+      min-height: 40px;
+      color: #00ffcc;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 20px;
+      font-size: 12px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <h1>💾 IT Support Magic 8 Ball</h1>
+
+  <div class="ball" id="magicBall">
+    <div class="window" id="answer">Ask IT...</div>
+  </div>
+
+  <div class="message">Click the ball to get your tech wisdom!</div>
+
+  <footer>© 2025 Helpdesk Divination Dept.</footer>
+
+  <script>
+    const answers = [
+      "Have you tried turning it off and on again?",
+      "Check if it’s plugged in.",
+      "Clear your cache.",
+      "Try a different browser.",
+      "Update your drivers.",
+      "Reboot and pray.",
+      "That’s a layer 8 issue.",
+      "Ask your coworker who ‘knows computers’.",
+      "It works on my machine.",
+      "Try deleting System32. (Just kidding!)",
+      "Have you Googled it?",
+      "Blame the Wi-Fi.",
+      "Run it as administrator.",
+      "Try unplugging it and plugging it back in.",
+      "Let’s open a support ticket.",
+      "Sounds like a permissions issue.",
+      "That’s above my pay grade.",
+      "Try disabling your antivirus.",
+      "Restart the router.",
+      "Check the logs — always check the logs."
+    ];
+
+    const ball = document.getElementById("magicBall");
+    const answer = document.getElementById("answer");
+
+    ball.addEventListener("click", () => {
+      answer.textContent = "Thinking...";
+      setTimeout(() => {
+        const randomAnswer = answers[Math.floor(Math.random() * answers.length)];
+        answer.textContent = randomAnswer;
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
